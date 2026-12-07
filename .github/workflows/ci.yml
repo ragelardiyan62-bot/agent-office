@@ -1,0 +1,72 @@
+name: Agent Office CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate JSON manifests
+        run: |
+          jq -e '.name == "agent-office" and (.version | length > 0)' plugin.json >/dev/null
+          jq . hooks.json >/dev/null
+          jq . mcp_config.json >/dev/null
+
+      - name: Compile Python scripts (zero warnings)
+        run: |
+          python3 -W error -m py_compile scripts/office_telemetry.py scripts/verify_bibtex.py skills/office-skill-vetter/scripts/vet_skill.py
+
+      - name: Verify SHA-256 SKILL_LOCK integrity
+        run: |
+          python3 skills/office-skill-vetter/scripts/vet_skill.py --verify-lock .office/SKILL_LOCK.json skills
+
+      - name: Smoke test zero-dependency bundled MCP server
+        run: |
+          chmod +x bin/run-mcp-server.sh
+          node -e '
+            const { spawn } = require("child_process");
+            const srv = spawn("bash", ["./bin/run-mcp-server.sh"], { stdio: ["pipe", "pipe", "pipe"] });
+            let buf = "", err = "";
+            const res = new Map();
+            srv.stderr.on("data", c => err += c.toString());
+            srv.stdout.on("data", c => {
+              buf += c.toString();
+              let i;
+              while ((i = buf.indexOf("\n")) !== -1) {
+                const l = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+                if (!l) continue;
+                const m = JSON.parse(l);
+                if (m.id) res.set(m.id, m);
+              }
+            });
+            const send = m => srv.stdin.write(JSON.stringify(m) + "\n");
+            send({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2024-11-05", capabilities: {}, clientInfo: { name: "ci", version: "1.0" } } });
+            send({ jsonrpc: "2.0", method: "notifications/initialized" });
+            send({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} });
+            send({ jsonrpc: "2.0", id: 3, method: "resources/read", params: { uri: "ui://agent-office/app.html" } });
+            setTimeout(() => {
+              srv.kill();
+              if (err) { console.error(err); process.exit(1); }
+              const tools = (res.get(2)?.result?.tools || []).map(t => t.name);
+              const html = res.get(3)?.result?.contents?.[0]?.text || "";
+              if (!tools.includes("open_agent_office") || !html.includes("game-viewport")) {
+                console.error("Smoke test failed", { tools, htmlLen: html.length });
+                process.exit(1);
+              }
+              console.log("CI MCP SMOKE PASS:", tools.length, "tools,", html.length, "bytes HTML");
+            }, 1500);
+          '

@@ -1,0 +1,12 @@
+# Dependencies
+**/node_modules/
+
+# Ephemeral runtime telemetry
+.office/state.json
+
+# OS & Python cache
+.DS_Store
+**/__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/

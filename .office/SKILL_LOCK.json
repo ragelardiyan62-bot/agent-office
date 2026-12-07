@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "skills": {
+    "animate": {
+      "dir_name": "animate",
+      "sha256": "9ed1cb9472ac6d83549ab0714eddb7ee3b123b19d1ea7982a837aaac4cac02d8",
+      "verdict": "PASS",
+      "source": "https://github.com/emilkowalski/skills@f2a50de",
+      "locked_at": "2026-12-06T15:23:04+00:00"
+    },
+    "animation-performance": {
+      "dir_name": "animation-performance",
+      "sha256": "522ba92abc2c1159f289b6c5da4dd68fe14bfd456e91d54e3d56708ebbe7eb92",
+      "verdict": "PASS",
+      "source": "https://github.com/emilkowalski/skills@f2a50de",
+      "locked_at": "2026-12-06T15:23:04+00:00"
+    },
+    "gsap-core": {
+      "dir_name": "gsap-core",
+      "sha256": "54ea04b61bcdfe19bf09620f032a801c3ff11fdde2fd9270e7f7a5f484cdd8f5",
+      "verdict": "PASS",
+      "source": "https://github.com/greensock/gsap-skills@aed9cfd",
+      "locked_at": "2026-12-06T15:23:05+00:00"
+    },
+    "gsap-scrolltrigger": {
+      "dir_name": "gsap-scrolltrigger",
+      "sha256": "b1997611820c8b7fdac73312492b1af00308649af0e5ca3426ef905f1903a98d",
+      "verdict": "PASS",
+      "source": "https://github.com/greensock/gsap-skills@aed9cfd",
+      "locked_at": "2026-12-06T15:23:05+00:00"
+    },
+    "gsap-react": {
+      "dir_name": "gsap-react",
+      "sha256": "462bf98687e2e404b99e6eb319c389427e91261b02887a2e99989d58c94dfe5f",
+      "verdict": "PASS",
+      "source": "https://github.com/greensock/gsap-skills@aed9cfd",
+      "locked_at": "2026-12-06T15:23:05+00:00"
+    },
+    "supabase-postgres-best-practices": {
+      "dir_name": "supabase-postgres-best-practices",
+      "sha256": "a714d433362542f2d52e8b7958d1691c49fa4f43c9645c9a647895fb3ca85f92",
+      "verdict": "PASS",
+      "source": "https://github.com/supabase/agent-skills@c9be0e9",
+      "locked_at": "2026-12-06T15:23:05+00:00"
+    },
+    "api-and-interface-design": {
+      "dir_name": "api-and-interface-design",
+      "sha256": "2f491739b19a34564af4497210f929c79e0d9b363aadc48d5d84a38f9f4f2d3c",
+      "verdict": "PASS",
+      "source": "https://github.com/addyosmani/agent-skills@57d90c8",
+      "locked_at": "2026-12-06T15:23:05+00:00"
+    },
+    "ci-cd-and-automation": {
+      "dir_name": "ci-cd-and-automation",
+      "sha256": "b223424a3ab3040dc3d051aac7c35894b957d0e48523fb60566b843ac08c4c30",
+      "verdict": "PASS",
+      "source": "https://github.com/addyosmani/agent-skills@57d90c8",
+      "locked_at": "2026-12-06T15:23:05+00:00"
+    },
+    "shipping-and-launch": {
+      "dir_name": "shipping-and-launch",
+      "sha256": "441c99cacc34104fe47e98e27efc34fe38ab9a94043b2b8c7b5926ed35965b03",
+      "verdict": "PASS",
+      "source": "https://github.com/addyosmani/agent-skills@57d90c8",
+      "locked_at": "2026-12-06T15:23:05+00:00"
+    }
+  }
+}

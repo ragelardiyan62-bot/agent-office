@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "office": {
+      "command": "bash",
+      "args": ["${PLUGIN_ROOT}/bin/run-mcp-server.sh", "--data_dir=${PLUGIN_DATA}"]
+    }
+  }
+}

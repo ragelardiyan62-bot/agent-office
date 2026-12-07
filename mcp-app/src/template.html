@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agent Office — Cozy Voxel Studio</title>
+  <style>/*__INLINE_CSS__*/</style>
+</head>
+<body>
+  <div class="game-viewport">
+    <!-- 100% Full-Screen Interactive 3D World -->
+    <div class="stage-3d" id="stage3d" aria-label="Cozy Voxel Studio 3D Office">
+      <canvas id="office3dCanvas"></canvas>
+      <div id="labelLayer" class="label-layer"></div>
+      <div id="tooltip3d" class="tooltip-3d hidden"></div>
+    </div>
+
+    <!-- Minimal Floating Game HUD: Top-Left Project & Progress Pill -->
+    <div class="hud-top-left">
+      <div class="hud-pill hud-brand-pill">
+        <span class="brand-badge">AO</span>
+        <div class="hud-brand-info">
+          <div class="hud-title-row">
+            <h1 id="projectTitle">Agent Office</h1>
+            <span id="modeBadge" class="pill pill-mode">HYBRID</span>
+            <select id="workspaceSelect" class="ws-select hidden" title="Pilih project Agent Office"></select>
+          </div>
+          <div class="hud-sub-row">
+            <span id="liveIndicator" class="live-chip">
+              <span class="live-dot"></span>
+              <span id="liveText">Live</span>
+            </span>
+            <span class="hud-sep">·</span>
+            <span id="activeAgentsMeta" class="mono muted">0/13 di kantor</span>
+            <span class="hud-sep">·</span>
+            <span id="progressPct" class="mono hud-pct">0%</span>
+          </div>
+          <div class="hud-progress-track" title="Progress tugas BOARD.md">
+            <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="demoBanner" class="hud-alert hud-alert-warn hidden">
+        Preview Mode · Jalankan <code>office-kickoff</code> untuk data nyata
+      </div>
+      <button type="button" id="loopAlertBanner" class="hud-alert hud-alert-err hidden"></button>
+    </div>
+
+    <!-- Minimal Floating Game HUD: Top-Right Environment & Camera Controls -->
+    <div class="hud-top-right">
+      <div class="hud-pill hud-controls-pill">
+        <div class="seg-group" role="group" aria-label="Suasana waktu">
+          <button type="button" class="seg-btn active" data-time="day" title="Suasana Pagi">Pagi</button>
+          <button type="button" class="seg-btn" data-time="sunset" title="Suasana Sore">Sore</button>
+          <button type="button" class="seg-btn" data-time="night" title="Suasana Malam">Malam</button>
+        </div>
+        <button type="button" id="resetCamBtn" class="hud-icon-btn" title="Reset sudut kamera 3D">Reset Cam</button>
+        <button type="button" id="simBtn" class="hud-icon-btn" title="Simulasikan pergerakan Block Man">Simulasi</button>
+      </div>
+    </div>
+
+    <!-- Floating Hover Hint + Compact Game Action Dock (Bottom-Center) -->
+    <div class="hud-bottom">
+      <div id="hoverHint" class="hud-hint mono">WASD / Panah / Klik-Kanan Drag: geser · Drag: putar · Scroll: zoom · Klik objek</div>
+      <nav class="hud-dock" aria-label="Menu Cepat Kantor">
+        <button type="button" class="dock-btn" data-spot="chat">
+          <span class="dock-ico">💬</span><span class="dock-lbl">Chat</span>
+          <span id="badgeChat" class="dock-badge hidden"></span>
+        </button>
+        <button type="button" class="dock-btn" data-spot="whiteboard">
+          <span class="dock-ico">📋</span><span class="dock-lbl">Board</span>
+          <span id="badgeBoard" class="dock-badge hidden">0</span>
+        </button>
+        <button type="button" class="dock-btn" data-spot="ceo_desk">
+          <span class="dock-ico">👑</span><span class="dock-lbl">CEO</span>
+          <span id="badgeCeo" class="dock-badge dock-badge-warn hidden">0</span>
+        </button>
+        <button type="button" class="dock-btn" data-spot="coffee">
+          <span class="dock-ico">👥</span><span class="dock-lbl">Tim</span>
+          <span id="badgeTeam" class="dock-badge hidden">0</span>
+        </button>
+        <button type="button" class="dock-btn" data-spot="creative">
+          <span class="dock-ico">🎬</span><span class="dock-lbl">Motion</span>
+        </button>
+        <button type="button" class="dock-btn" data-spot="bookshelf">
+          <span class="dock-ico">📚</span><span class="dock-lbl">Arsip</span>
+        </button>
+        <button type="button" class="dock-btn" data-spot="server">
+          <span class="dock-ico">⚡</span><span class="dock-lbl">Telemetry</span>
+          <span id="badgeLoop" class="dock-badge dock-badge-err hidden">!</span>
+        </button>
+        <button type="button" class="dock-btn" data-spot="lab">
+          <span class="dock-ico">🔬</span><span class="dock-lbl">Lab</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Click-to-Open Floating Glass Inspector Drawer (Hidden by Default!) -->
+    <aside id="inspectorDrawer" class="game-drawer" aria-hidden="true">
+      <div class="inspector-head">
+        <div class="head-titles">
+          <div id="panelKicker" class="kicker">PAPAN TULIS · .office/BOARD.md</div>
+          <h2 id="panelTitle">Daftar Tugas &amp; Progress</h2>
+        </div>
+        <div class="head-actions">
+          <span id="panelMeta" class="meta-badge mono">LIVE</span>
+          <button type="button" id="closeDrawerBtn" class="close-btn" title="Tutup panel (Esc)" aria-label="Tutup panel">✕</button>
+        </div>
+      </div>
+      <div id="panelBody" class="inspector-body"></div>
+    </aside>
+
+    <!-- Floating Global Toast (visible even when drawer is closed) -->
+    <div id="globalToast" class="global-toast hidden"></div>
+  </div>
+  <script>/*__INLINE_JS__*/</script>
+</body>
+</html>

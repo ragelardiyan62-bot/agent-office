@@ -1,0 +1,37 @@
+{
+  "agent-office-telemetry": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 ./scripts/office_telemetry.py",
+        "timeout": 5
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 ./scripts/office_telemetry.py",
+        "timeout": 5
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./scripts/office_telemetry.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 ./scripts/office_telemetry.py",
+        "timeout": 5
+      }
+    ]
+  }
+}

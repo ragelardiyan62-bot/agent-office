@@ -1,0 +1,21 @@
+{
+  "name": "agent-office",
+  "displayName": "Agent Office",
+  "version": "1.0.0",
+  "description": "4-division virtual AI agent office for Google Antigravity (Core HQ, Web Studio, Motion & Creative Studio, Research Lab) featuring 13 specialist roles, 26 vetted skills, an interactive full-screen 3D Cozy Voxel MCP App with live chat & free RTS camera, zero-trust SHA-256 skill vetting, BibTeX verifier, OTel telemetry, and parallel workflows.",
+  "author": {
+    "name": "ragelardiyan62-bot",
+    "url": "https://github.com/ragelardiyan62-bot"
+  },
+  "homepage": "https://github.com/ragelardiyan62-bot/agent-office",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ragelardiyan62-bot/agent-office.git"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open the 3D Agent Office (open_agent_office) and inspect active projects",
+    "Run office-kickoff to onboard this project with the 13-role team and .office/ board",
+    "Run office-skill-vetter to audit an external GitHub skill before installing"
+  ]
+}
